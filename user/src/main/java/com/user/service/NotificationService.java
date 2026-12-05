@@ -56,10 +56,6 @@ public class NotificationService {
             settings.setDeviceOnline(request.deviceOnline());
         }
 
-        if (request.firmwareUpdates() != null) {
-            settings.setFirmwareUpdates(request.firmwareUpdates());
-        }
-
         if (request.automationExecuted() != null) {
             settings.setAutomationExecuted(request.automationExecuted());
         }

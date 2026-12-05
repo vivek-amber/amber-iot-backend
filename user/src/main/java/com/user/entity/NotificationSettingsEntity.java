@@ -28,9 +28,6 @@ public class NotificationSettingsEntity {
     private boolean deviceOnline = false;
 
     @Builder.Default
-    private boolean firmwareUpdates = true;
-
-    @Builder.Default
     private boolean automationExecuted = false;
 
     @Builder.Default

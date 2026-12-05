@@ -4,6 +4,18 @@
  * @@author: Vivek
  * @@date: 
  */
+/*
+ * @@file: 
+ * @@brief: 
+ * @@author: Vivek
+ * @@date: 
+ */
+/*
+ * @@file: 
+ * @@brief: 
+ * @@author: Vivek
+ * @@date: 
+ */
 package com.device.controller;
 
 import java.util.List;
@@ -51,12 +63,10 @@ public class DeviceController {
 
     @PatchMapping("/{deviceId}/name")
     public ResponseEntity<ApiResponse<Map<Object, Object>>> rename(
-        @PathVariable String deviceId,
-        @Valid @RequestBody RenameDeviceRequest request
-    ) {
-        return ResponseEntity.ok(deviceService.renameDevice(deviceId, request)
-    );
-}
+            @PathVariable String deviceId,
+            @Valid @RequestBody RenameDeviceRequest request) {
+        return ResponseEntity.ok(deviceService.renameDevice(deviceId, request));
+    }
 
     @GetMapping("/user")
     public ResponseEntity<ApiResponse<List<DeviceResponse>>> getUserDevices() {

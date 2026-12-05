@@ -1,3 +1,9 @@
+/*
+ * @@file: 
+ * @@brief: 
+ * @@author: Vivek
+ * @@date: 
+ */
 package com.device.entity;
 
 import java.time.Instant;
@@ -31,9 +37,6 @@ public class DeviceEntity {
     @Id
     @GeneratedValue(strategy=GenerationType.UUID)
     private String id;
-
-    @Column(nullable = false)
-    private String userId;
 
     @Column(nullable = false, unique = true)
     private String deviceId;

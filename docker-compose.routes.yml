@@ -9,6 +9,8 @@ services:
     container_name: registry
     ports:
       - "9000:9000"
+    networks:
+      - amber-network
     restart: unless-stopped
 
   gateway:
@@ -18,4 +20,27 @@ services:
     container_name: gateway
     ports:
       - "8080:8080"
+    networks:
+      - amber-network
     restart: unless-stopped
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: proxy
+    volumes:
+      - ./nginx/conf/:/etc/nginx/conf.d/
+      - ./nginx/certs/:/etc/nginx/certs/
+      - /opt/ota-version:/opt/ota-version:ro
+      - /opt/firmware:/opt/firmware:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - amber-network
+    restart: unless-stopped
+
+networks:
+  amber-network:
+    external: true

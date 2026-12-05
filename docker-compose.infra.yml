@@ -1,0 +1,69 @@
+services:
+
+  db:
+    image: postgres:latest
+    container_name: db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: mydb
+    ports:
+      - "5432:5432"
+    networks:
+      - amber-network
+    volumes:
+      - /opt/postgres-data:/var/lib/postgresql
+
+  kafka:
+    image: apache/kafka:latest
+    container_name: kafka
+    restart: unless-stopped
+    ports:
+      - "9092:9092"
+    networks:
+      - amber-network
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    volumes:
+      - /opt/kafka/data:/var/lib/kafka/data
+
+  redis:
+    image: redis:latest
+    container_name: redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - amber-network
+    volumes:
+      - /opt/redis/data:/data
+
+  emqx:
+    image: emqx/emqx:latest
+    container_name: emqx
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "18084:8083"
+      - "18085:8084"
+      - "18086:18083"
+    networks:
+      - amber-network
+    environment:
+      EMQX_NAME: emqx
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: "12345678"
+    volumes:
+      - /opt/emqx/data:/opt/emqx/data
+      - /opt/emqx/log:/opt/emqx/log
+
+networks:
+  amber-network:
+    external: true

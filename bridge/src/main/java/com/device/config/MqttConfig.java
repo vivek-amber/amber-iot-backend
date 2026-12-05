@@ -1,3 +1,9 @@
+/*
+ * @@file: 
+ * @@brief: 
+ * @@author: Vivek
+ * @@date: 
+ */
 package com.device.config;
 
 import java.util.UUID;
@@ -44,7 +50,7 @@ public class MqttConfig {
             MqttConnectOptions connectOptions = new MqttConnectOptions();
 
             connectOptions.setAutomaticReconnect(true);
-            connectOptions.setCleanSession(true);
+            connectOptions.setCleanSession(false);
             connectOptions.setConnectionTimeout(60);
             connectOptions.setKeepAliveInterval(60);
 
@@ -56,17 +62,14 @@ public class MqttConfig {
                 connectOptions.setPassword(password.toCharArray());
             }
 
-            String dynamicClientId = clientId + "-" + UUID.randomUUID();
-
             log.info("Broker: {}", brokerUrl);
             log.info("ClientId: {}", clientId);
             log.info("Username: {}", userName);
-            mqttClient = new MqttClient(brokerUrl, dynamicClientId, new MemoryPersistence());
-            mqttClient.setCallback(callbackHandler);
+            mqttClient = new MqttClient(brokerUrl, clientId, new MemoryPersistence());
             mqttClient.connect(connectOptions);
-
-            log.info("MQTT Connected Successfully");
-
+            mqttClient.subscribe("company/+/device/+/#", 1);
+            callbackHandler.setMqttClient(mqttClient);
+            mqttClient.setCallback(callbackHandler);
             return mqttClient;
 
         } catch (Exception e) {
